@@ -10,12 +10,9 @@ class HTTPServer
     def start
       loop do
         client = @server.accept
-        puts "Cliente conectado!"
+        client.puts "HTTP/1.1 200 OK\r\n\r\nOlá!"
         client.close
       end
     end
 end
-
-server = HTTPServer.new(3000)
-server.start
 
